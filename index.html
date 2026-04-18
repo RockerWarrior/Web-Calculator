@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            background-color: white;
+            border: 2px solid #5d1a3d; /* Dark purple border from image */
+            padding: 20px;
+            width: 320px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            margin-bottom: 15px;
+            border: 3px solid #888;
+            font-size: 1.5rem;
+            text-align: right;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+
+        button {
+            height: 50px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: #fdf5e6; /* Cream color for numbers */
+        }
+
+        /* Color Coding based on image */
+        .btn-clear { background-color: #d2b48c; } /* Tan/Brown */
+        .btn-green { background-color: #90ee90; } /* Light Green */
+        .btn-gray  { background-color: #e0e0e0; } /* Light Gray */
+        .btn-blue  { background-color: #00ffff; grid-row: span 2; height: 105px; } /* Cyan Equals */
+
+        button:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Calculator</h2>
+    <input type="text" id="display" disabled>
+    
+    <div class="grid">
+        <!-- Row 1 -->
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="btn-green" onclick="appendToDisplay('*')">x</button>
+        <button class="btn-green" onclick="appendToDisplay('%')">%</button>
+
+        <!-- Row 2 -->
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button class="btn-gray" onclick="appendToDisplay('+')">+</button>
+        <button class="btn-gray" onclick="appendToDisplay('/')">/</button>
+
+        <!-- Row 3 -->
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button class="btn-gray" onclick="appendToDisplay('-')">-</button>
+        <button class="btn-blue" onclick="calculate()">=</button>
+
+        <!-- Row 4 -->
+        <button class="btn-clear" onclick="clearDisplay()">C</button>
+        <button style="grid-column: span 2;" onclick="appendToDisplay('0')">0</button>
+        <button class="btn-gray" onclick="appendToDisplay('+')">+</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function appendToDisplay(input) {
+        display.value += input;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function calculate() {
+        try {
+            display.value = eval(display.value);
+        } catch (error) {
+            display.value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
